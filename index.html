@@ -1,773 +1,757 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>K.L.O.E. // Sovereign Hub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K.L.O.E. // Sovereign Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+body {
+  background-color: #050608;
+  background-image: linear-gradient(rgba(5, 6, 8, 0.35), rgba(5, 6, 8, 0.55)), url('bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #e5e9f0;
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 14px 60px;
+}
 
-    body {
-      background-color: #050608;
-      background-image: linear-gradient(rgba(5, 6, 8, 0.35), rgba(5, 6, 8, 0.55)), url('bg.jpg');
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      color: #e5e9f0;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 20px 14px 60px;
-    }
+.container {
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
 
-    .container {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+/* ARTIST HERO BANNER */
+.hero-banner {
+  position: relative;
+  width: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), 0 12px 35px rgba(0, 0, 0, 0.85);
+  background: #080a0f;
+}
 
-    /* ARTIST HERO BANNER */
-    .hero-banner {
-      position: relative;
-      width: 100%;
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1.5px solid rgba(0, 229, 255, 0.45);
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.18), 0 12px 35px rgba(0, 0, 0, 0.85);
-      background: #080a0f;
-    }
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
 
-    .hero-banner img {
-      display: block;
-      width: 100%;
-      height: auto;
-      object-fit: cover;
-    }
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(5, 6, 8, 0.05) 45%,
+    rgba(5, 6, 8, 0.78) 82%,
+    rgba(5, 6, 8, 0.96) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+}
 
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        to bottom,
-        rgba(5, 6, 8, 0.05) 45%,
-        rgba(5, 6, 8, 0.78) 82%,
-        rgba(5, 6, 8, 0.96) 100%
-      );
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 16px;
-    }
+.hero-title {
+  font-size: 1.65rem;
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: #ffffff;
+  text-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
+  line-height: 1.1;
+}
 
-    .hero-title {
-      font-size: 1.65rem;
-      font-weight: 900;
-      letter-spacing: 0.24em;
-      color: #ffffff;
-      text-shadow: 0 0 14px rgba(0, 229, 255, 0.55);
-      line-height: 1.1;
-    }
+.hero-subtitle {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #00e5ff;
+  margin-top: 4px;
+}
 
-    .hero-subtitle {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #00e5ff;
-      margin-top: 4px;
-    }
+/* TOP STREAMING PILLS (70% TRANSPARENT SMOKED GLASS) */
+.top-links {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
 
-    /* TOP STREAMING PILLS (70% TRANSPARENT SMOKED GLASS) */
-    .top-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-    }
+.hub-btn {
+  display: block;
+  width: 100%;
+  padding: 13px 14px;
+  background: rgba(10, 14, 22, 0.30);
+  border-radius: 4px;
+  color: #ffffff;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: all 0.25s ease;
+}
 
-    .hub-btn {
-      display: block;
-      width: 100%;
-      padding: 13px 14px;
-      background: rgba(10, 14, 22, 0.30);
-      border-radius: 4px;
-      color: #ffffff;
-      text-align: center;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      text-decoration: none;
-      cursor: pointer;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      transition: all 0.25s ease;
-    }
+/* PRIMARY PLATFORM: HIGH-INTENSITY CYAN BLOOM */
+.hub-btn.spotify {
+  border: 1.5px solid #00e5ff;
+  box-shadow: 0 0 18px rgba(0, 229, 255, 0.6), inset 0 0 10px rgba(0, 229, 255, 0.3);
+  text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
+}
 
-    /* PRIMARY PLATFORM: HIGH-INTENSITY CYAN BLOOM */
-    .hub-btn.spotify {
-      border: 1.5px solid #00e5ff;
-      box-shadow: 0 0 18px rgba(0, 229, 255, 0.6), inset 0 0 10px rgba(0, 229, 255, 0.3);
-      text-shadow: 0 0 8px rgba(0, 229, 255, 0.7);
-    }
+.hub-btn.spotify:hover {
+  background: #00e5ff;
+  color: #050608;
+  box-shadow: 0 0 28px #00e5ff, inset 0 0 12px #00e5ff;
+  text-shadow: none;
+}
 
-    .hub-btn.spotify:hover {
-      background: #00e5ff;
-      color: #050608;
-      box-shadow: 0 0 28px #00e5ff, inset 0 0 12px #00e5ff;
-      text-shadow: none;
-    }
+/* SECONDARY STREAMING BUTTONS: SUBDUED CONTOUR */
+.hub-btn.subdued {
+  border: 1px solid rgba(0, 210, 255, 0.42);
+  color: #e2e8f2;
+  box-shadow: 0 0 6px rgba(0, 210, 255, 0.12);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
 
-    /* SECONDARY STREAMING BUTTONS: SUBDUED CONTOUR */
-    .hub-btn.subdued {
-      border: 1px solid rgba(0, 210, 255, 0.42);
-      color: #e2e8f2;
-      box-shadow: 0 0 6px rgba(0, 210, 255, 0.12);
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-    }
+.hub-btn.subdued:hover,
+.hub-btn.subdued.active {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+}
 
-    .hub-btn.subdued:hover,
-    .hub-btn.subdued.active {
-      border-color: #00e5ff;
-      background: rgba(0, 229, 255, 0.18);
-      color: #ffffff;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
-    }
+/* 6-TAB TWO-COLUMN GRID (LEFT: SOCIALS | RIGHT: LORE & INFO) */
+.mini-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
 
-    /* 6-TAB TWO-COLUMN GRID (LEFT: SOCIALS | RIGHT: LORE & INFO) */
-    .mini-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-    }
+.mini-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
 
-    .mini-col {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+.col-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c98a8;
+  text-align: center;
+  margin-bottom: 2px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
 
-    .col-label {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #8c98a8;
-      text-align: center;
-      margin-bottom: 2px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
-    }
+.mini-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 8px;
+  background: rgba(11, 15, 24, 0.30);
+  border: 1px solid rgba(0, 210, 255, 0.36);
+  border-radius: 4px;
+  color: #e2e8f2;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  cursor: pointer;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  transition: all 0.22s ease;
+}
 
-    .mini-tab {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 10px 8px;
-      background: rgba(11, 15, 24, 0.30);
-      border: 1px solid rgba(0, 210, 255, 0.36);
-      border-radius: 4px;
-      color: #e2e8f2;
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      text-align: center;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      cursor: pointer;
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      transition: all 0.22s ease;
-    }
+.mini-tab:hover {
+  border-color: #00e5ff;
+  background: rgba(0, 229, 255, 0.18);
+  color: #ffffff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.28);
+}
 
-    .mini-tab:hover {
-      border-color: #00e5ff;
-      background: rgba(0, 229, 255, 0.18);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.28);
-    }
+/* RIGHT-SIDE INFO TABS ACCENT */
+.mini-tab.info-tab {
+  border-color: rgba(255, 107, 0, 0.45);
+  color: #f0e4dc;
+}
 
-    /* RIGHT-SIDE INFO TABS ACCENT */
-    .mini-tab.info-tab {
-      border-color: rgba(255, 107, 0, 0.45);
-      color: #f0e4dc;
-    }
+.mini-tab.info-tab:hover,
+.mini-tab.info-tab.active {
+  border-color: #ff6b00;
+  background: rgba(255, 107, 0, 0.22);
+  color: #ffaa5a;
+  box-shadow: 0 0 14px rgba(255, 107, 0, 0.35);
+}
 
-    .mini-tab.info-tab:hover,
-    .mini-tab.info-tab.active {
-      border-color: #ff6b00;
-      background: rgba(255, 107, 0, 0.22);
-      color: #ffaa5a;
-      box-shadow: 0 0 14px rgba(255, 107, 0, 0.35);
-    }
+/* EXPANDABLE INFO DRAWER */
+.info-drawer {
+  display: none;
+  background: rgba(11, 14, 20, 0.72);
+  border: 1px solid rgba(255, 107, 0, 0.6);
+  border-radius: 6px;
+  padding: 18px 16px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 107, 0, 0.15);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  animation: fadeSlide 0.22s ease;
+}
 
-    /* EXPANDABLE INFO DRAWER */
-    .info-drawer {
-      display: none;
-      background: rgba(11, 14, 20, 0.72);
-      border: 1px solid rgba(255, 107, 0, 0.6);
-      border-radius: 6px;
-      padding: 18px 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(255, 107, 0, 0.15);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      animation: fadeSlide 0.22s ease;
-    }
+.info-drawer.open {
+  display: block;
+}
 
-    .info-drawer.open {
-      display: block;
-    }
+/* CYAN VARIANT FOR WALLPAPER DRAWER */
+.info-drawer.cyan-drawer {
+  border-color: rgba(0, 229, 255, 0.6);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 229, 255, 0.18);
+}
 
-    /* CYAN VARIANT FOR WALLPAPER DRAWER */
-    .info-drawer.cyan-drawer {
-      border-color: rgba(0, 229, 255, 0.6);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 229, 255, 0.18);
-    }
+.info-drawer.cyan-drawer .drawer-title {
+  color: #00e5ff;
+}
 
-    .info-drawer.cyan-drawer .drawer-title {
-      color: #00e5ff;
-    }
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-    @keyframes fadeSlide {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
 
-    .drawer-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
+.drawer-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ff914d;
+}
 
-    .drawer-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #ff914d;
-    }
+.drawer-close {
+  background: none;
+  border: none;
+  color: #8c98a8;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
 
-    .drawer-close {
-      background: none;
-      border: none;
-      color: #8c98a8;
-      font-size: 1.15rem;
-      line-height: 1;
-      cursor: pointer;
-      padding: 2px 6px;
-    }
+.drawer-close:hover {
+  color: #ffffff;
+}
 
-    .drawer-close:hover {
-      color: #ffffff;
-    }
+.drawer-text {
+  font-size: 0.81rem;
+  line-height: 1.6;
+  color: #e2e8f2;
+}
 
-    .drawer-text {
-      font-size: 0.81rem;
-      line-height: 1.6;
-      color: #e2e8f2;
-    }
+.drawer-text p + p {
+  margin-top: 10px;
+}
 
-    .drawer-text p + p {
-      margin-top: 10px;
-    }
+.drawer-text strong {
+  color: #ffffff;
+  font-weight: 700;
+}
 
-    .drawer-text strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
+.drawer-text a {
+  color: #00e5ff;
+  text-decoration: none;
+  font-weight: 700;
+}
 
-    .drawer-text a {
-      color: #00e5ff;
-      text-decoration: none;
-      font-weight: 700;
-    }
+.drawer-text a:hover {
+  text-decoration: underline;
+}
 
-    .drawer-text a:hover {
-      text-decoration: underline;
-    }
+/* RELEASE CARDS BASE (62% TRANSPARENT SMOKED GLASS) */
+.release-card {
+  background: rgba(11, 14, 20, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
 
-    /* RELEASE CARDS BASE (62% TRANSPARENT SMOKED GLASS) */
-    .release-card {
-      background: rgba(11, 14, 20, 0.38);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 8px;
-      padding: 20px 16px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-    }
+.card-meta {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8c98a8;
+  margin-bottom: 6px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
 
-    .card-meta {
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #8c98a8;
-      margin-bottom: 6px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-    }
+.card-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
 
-    .card-title {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      margin-bottom: 8px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
-    }
+.card-desc {
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #b4bfce;
+  margin-bottom: 16px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
 
-    .card-desc {
-      font-size: 0.82rem;
-      line-height: 1.45;
-      color: #b4bfce;
-      margin-bottom: 16px;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-    }
+/* FEATURED SPOTLIGHT CARD: ORANGE THEME STYLING */
+.release-card.spotlight-card {
+  border: 1.5px solid rgba(255, 107, 0, 0.72);
+  box-shadow: 0 0 25px rgba(255, 69, 0, 0.22), 0 12px 35px rgba(0, 0, 0, 0.85);
+}
 
-    /* FEATURED SPOTLIGHT CARD: ORANGE THEME STYLING */
-    .release-card.spotlight-card {
-      border: 1.5px solid rgba(255, 107, 0, 0.72);
-      box-shadow: 0 0 25px rgba(255, 69, 0, 0.22), 0 12px 35px rgba(0, 0, 0, 0.85);
-    }
+.release-card.spotlight-card:hover {
+  border-color: rgba(255, 120, 0, 0.95);
+  box-shadow: 0 0 35px rgba(255, 69, 0, 0.4), 0 12px 35px rgba(0, 0, 0, 0.85);
+}
 
-    .release-card.spotlight-card:hover {
-      border-color: rgba(255, 120, 0, 0.95);
-      box-shadow: 0 0 35px rgba(255, 69, 0, 0.4), 0 12px 35px rgba(0, 0, 0, 0.85);
-    }
+.release-card.spotlight-card .card-meta {
+  color: #ff914d;
+}
 
-    .release-card.spotlight-card .card-meta {
-      color: #ff914d;
-    }
+/* ORANGE ACTION BUTTON (70% TRANSPARENT) */
+.action-btn-orange {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(20, 10, 6, 0.30);
+  border: 1.5px solid #ff6b00;
+  border-radius: 4px;
+  color: #ffaa5a;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 16px;
+  box-shadow: 0 0 16px rgba(255, 107, 0, 0.4), inset 0 0 8px rgba(255, 107, 0, 0.2);
+  text-shadow: 0 0 6px rgba(255, 107, 0, 0.6);
+  transition: all 0.25s ease;
+}
 
-    /* ORANGE ACTION BUTTON (70% TRANSPARENT) */
-    .action-btn-orange {
-      display: block;
-      width: 100%;
-      padding: 12px 14px;
-      background: rgba(20, 10, 6, 0.30);
-      border: 1.5px solid #ff6b00;
-      border-radius: 4px;
-      color: #ffaa5a;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      margin-bottom: 16px;
-      box-shadow: 0 0 16px rgba(255, 107, 0, 0.4), inset 0 0 8px rgba(255, 107, 0, 0.2);
-      text-shadow: 0 0 6px rgba(255, 107, 0, 0.6);
-      transition: all 0.25s ease;
-    }
+.action-btn-orange:hover {
+  background: #ff6b00;
+  color: #050608;
+  box-shadow: 0 0 26px #ff6b00, inset 0 0 10px #ff6b00;
+  text-shadow: none;
+}
 
-    .action-btn-orange:hover {
-      background: #ff6b00;
-      color: #050608;
-      box-shadow: 0 0 26px #ff6b00, inset 0 0 10px #ff6b00;
-      text-shadow: none;
-    }
+/* CYAN CONTOUR ACTION BUTTON (70% TRANSPARENT) */
+.action-btn-cyan {
+  display: block;
+  width: 100%;
+  padding: 12px 14px;
+  background: rgba(8, 11, 18, 0.30);
+  border: 1.5px solid #00e5ff;
+  border-radius: 4px;
+  color: #00e5ff;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 16px;
+  box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
+  transition: all 0.25s ease;
+}
 
-    /* CYAN CONTOUR ACTION BUTTON (70% TRANSPARENT) */
-    .action-btn-cyan {
-      display: block;
-      width: 100%;
-      padding: 12px 14px;
-      background: rgba(8, 11, 18, 0.30);
-      border: 1.5px solid #00e5ff;
-      border-radius: 4px;
-      color: #00e5ff;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      text-decoration: none;
-      margin-bottom: 16px;
-      box-shadow: 0 0 14px rgba(0, 229, 255, 0.35);
-      transition: all 0.25s ease;
-    }
+.action-btn-cyan:hover {
+  background: #00e5ff;
+  color: #050608;
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.7);
+}
 
-    .action-btn-cyan:hover {
-      background: #00e5ff;
-      color: #050608;
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.7);
-    }
+/* BLACK / SUBDUED ACTION BUTTON (70% TRANSPARENT) */
+.action-btn-black {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  background: rgba(5, 6, 8, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 4px;
+  color: #ffffff;
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  margin-bottom: 16px;
+  transition: all 0.25s ease;
+}
 
-    /* BLACK / SUBDUED ACTION BUTTON (70% TRANSPARENT) */
-    .action-btn-black {
-      display: block;
-      width: 100%;
-      padding: 10px 14px;
-      background: rgba(5, 6, 8, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      border-radius: 4px;
-      color: #ffffff;
-      text-align: center;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-decoration: none;
-      margin-bottom: 16px;
-      transition: all 0.25s ease;
-    }
+.action-btn-black:hover {
+  border-color: #00e5ff;
+  color: #00e5ff;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
+}
 
-    .action-btn-black:hover {
-      border-color: #00e5ff;
-      color: #00e5ff;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.3);
-    }
+/* 16:9 VIDEO CONTAINER */
+.video-container {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
 
-    /* 16:9 VIDEO CONTAINER */
-    .video-container {
-      position: relative;
-      width: 100%;
-      padding-top: 56.25%;
-      border-radius: 4px;
-      overflow: hidden;
-      background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
+.video-container iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
-    .video-container iframe {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+/* WALLPAPER GRID INSIDE DRAWER */
+.wallpaper-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
 
-    /* WALLPAPER GRID INSIDE DRAWER */
-    .wallpaper-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 12px;
-    }
+.wp-item {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #050608;
+  display: flex;
+  flex-direction: column;
+}
 
-    .wp-item {
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: #050608;
-      display: flex;
-      flex-direction: column;
-    }
+.wp-item img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  display: block;
+}
 
-    .wp-item img {
-      width: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      display: block;
-    }
+.wp-download {
+  display: block;
+  width: 100%;
+  padding: 8px 6px;
+  background: rgba(8, 12, 20, 0.92);
+  border-top: 1px solid rgba(0, 229, 255, 0.35);
+  color: #00e5ff;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
 
-    .wp-download {
-      display: block;
-      width: 100%;
-      padding: 8px 6px;
-      background: rgba(8, 12, 20, 0.92);
-      border-top: 1px solid rgba(0, 229, 255, 0.35);
-      color: #00e5ff;
-      text-align: center;
-      font-size: 0.65rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .wp-download:hover {
-      background: #00e5ff;
-      color: #050608;
-    }
-  </style>
+.wp-download:hover {
+  background: #00e5ff;
+  color: #050608;
+}
+</style>
 </head>
 <body>
-
-  <div class="container">
-
-    <!-- ARTIST HERO HEADER -->
-    <header class="hero-banner">
-      <img src="hero.jpg" alt="K.L.O.E.">
-      <div class="hero-overlay">
-        <h1 class="hero-title">K.L.O.E.</h1>
-        <p class="hero-subtitle">Industrial Alt-Metal // Official Hub</p>
-      </div>
-    </header>
-
-    <!-- PLATFORM STREAMING STACK -->
-    <div class="top-links">
-      <a href="https://open.spotify.com/artist/72EoJiGgcnEXqrriBPCSPo?si=nAaW0nx4RDGKqrNXBZo6aQ" target="_blank" rel="noopener noreferrer" class="hub-btn spotify">Spotify</a>
-      <a href="https://music.apple.com/us/artist/k-l-o-e/6784784971" target="_blank" rel="noopener noreferrer" class="hub-btn subdued">Apple Music</a>
-      <a href="https://amazon.de/music/player/artists/B0H6R2X3MM/k-l-o-e" target="_blank" rel="noopener noreferrer" class="hub-btn subdued">Amazon Music</a>
+<div class="container">
+  <!-- ARTIST HERO HEADER -->
+  <header class="hero-banner">
+    <img src="hero.jpg" alt="K.L.O.E.">
+    <div class="hero-overlay">
+      <h1 class="hero-title">K.L.O.E.</h1>
+      <p class="hero-subtitle">Industrial Alt-Metal // Official Hub</p>
     </div>
+  </header>
 
-    <!-- 6-TAB GRID: LEFT (SOCIALS) | RIGHT (PROJECT DOSSIER) -->
-    <div class="mini-grid">
-      <!-- LEFT COLUMN: SOCIAL LINKS -->
-      <div class="mini-col">
-        <div class="col-label">Follow</div>
-        <a href="https://www.tiktok.com/@k.l.o.e.tbm?_r=1&_t=ZG-9AZz8FgFUvJ" target="_blank" rel="noopener noreferrer" class="mini-tab">TikTok</a>
-        <a href="https://www.instagram.com/k.l.o.e.tbm?srtk=bmJtOTN3NWh4OGwy" target="_blank" rel="noopener noreferrer" class="mini-tab">Instagram</a>
-        <a href="https://www.facebook.com/share/1EsmfFKuAJ/" target="_blank" rel="noopener noreferrer" class="mini-tab">Facebook</a>
-      </div>
-
-      <!-- RIGHT COLUMN: EXPANDABLE INFO TABS -->
-      <div class="mini-col">
-        <div class="col-label">Dossier</div>
-        <button type="button" class="mini-tab info-tab" data-panel="bio">Who Is K.L.O.E.</button>
-        <button type="button" class="mini-tab info-tab" data-panel="craft">The Hybrid Craft</button>
-        <button type="button" class="mini-tab info-tab" data-panel="press">Press & Contact</button>
-      </div>
-    </div>
-
-    <!-- EXPANDABLE INFO DRAWER (OPENS WHEN RIGHT TABS ARE TAPPED) -->
-    <div id="info-drawer" class="info-drawer" aria-live="polite">
-      <div class="drawer-header">
-        <span id="drawer-title" class="drawer-title"></span>
-        <button type="button" id="drawer-close" class="drawer-close" aria-label="Close">&times;</button>
-      </div>
-      <div id="drawer-text" class="drawer-text"></div>
-    </div>
-
-    <!-- CARD 04: STAY TUNED (ORANGE SPOTLIGHT) -->
-    <article class="release-card spotlight-card">
-      <div class="card-meta">Track 04 — Out Dec 4</div>
-      <h2 class="card-title">STAY TUNED</h2>
-      <p class="card-desc">
-        The broadcast is hijacked. Heavy Drop-A guitars collide with industrial static.
-      </p>
-
-      <a href="https://distrokid.com/hyperfollow/kloe6/stay-tuned-2/" target="_blank" rel="noopener noreferrer" class="action-btn-orange">
-        Pre-Save Now // All Platforms
-      </a>
-
-      <div class="video-container">
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/JLcHzaamgDY" 
-          title="K.L.O.E. - STAY TUNED" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-    </article>
-
-    <!-- CARD 03: FIRE! (CYAN TAB) -->
-    <article class="release-card">
-      <div class="card-meta">Track 03 — Out Now</div>
-      <h2 class="card-title">FIRE!</h2>
-      <p class="card-desc">
-        The inferno is unleashed. High-energy industrial metalcore and burning keys.
-      </p>
-
-      <a href="https://distrokid.com/hyperfollow/kloe6/fire-2/" target="_blank" rel="noopener noreferrer" class="action-btn-cyan">
-        Ignite The Flame // All Platforms
-      </a>
-
-      <div class="video-container">
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/OP_CZi6_n_k" 
-          title="K.L.O.E. - FIRE!" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-    </article>
-
-    <!-- CARD 02: IN THE DARK (BLACK TAB) -->
-    <article class="release-card">
-      <div class="card-meta">Track 02 — Out Now</div>
-      <h2 class="card-title">In the Dark</h2>
-      <p class="card-desc">
-        Midnight park descent. Sub-heavy industrial metal under pale moonlight.
-      </p>
-
-      <a href="https://distrokid.com/hyperfollow/kloe6/in-the-dark/" target="_blank" rel="noopener noreferrer" class="action-btn-black">
-        Enter The Ritual // All Platforms
-      </a>
-
-      <div class="video-container">
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/761b1E9vOgE" 
-          title="K.L.O.E. - IN THE DARK" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-    </article>
-
-    <!-- CARD 01: YOUR EVIL QUEEN (BLACK TAB) -->
-    <article class="release-card">
-      <div class="card-meta">Track 01 — Reigning Title</div>
-      <h2 class="card-title">Your Evil Queen</h2>
-      <p class="card-desc">
-        The genesis of sovereign authority. Crushing low-end metalcore architecture.
-      </p>
-
-      <a href="https://distrokid.com/hyperfollow/kloe6/your-evil-queen/" target="_blank" rel="noopener noreferrer" class="action-btn-black">
-        All Streaming Platforms
-      </a>
-
-      <div class="video-container">
-        <iframe 
-          src="https://www.youtube-nocookie.com/embed/ePU1aE0yuQc" 
-          title="K.L.O.E. - YOUR EVIL QUEEN" 
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-          allowfullscreen>
-        </iframe>
-      </div>
-    </article>
-
-    <!-- FREE WALLPAPERS DRAWER TRIGGER BUTTON -->
-    <button type="button" id="wp-toggle" class="hub-btn subdued">
-      Free 9:16 Wallpapers // Fan Vault
-    </button>
-
-    <!-- EXPANDABLE WALLPAPER DRAWER (HIDDEN UNTIL BUTTON IS TAPPED) -->
-    <div id="wp-drawer" class="info-drawer cyan-drawer" aria-live="polite">
-      <div class="drawer-header">
-        <span class="drawer-title">Free 9:16 Wallpapers // Pack 01</span>
-        <button type="button" id="wp-close" class="drawer-close" aria-label="Close">&times;</button>
-      </div>
-      <div class="drawer-text">
-        <p>OLED dark lock screens engineered for your phone. Tap download to save full resolution.</p>
-      </div>
-
-      <div class="wallpaper-grid">
-        <div class="wp-item">
-          <img src="wallpapers/wp-01.jpg" alt="K.L.O.E. Wallpaper 01" loading="lazy">
-          <a href="wallpapers/wp-01.jpg" download="KLOE-Wallpaper-01.jpg" class="wp-download">Download 01</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-02.jpg" alt="K.L.O.E. Wallpaper 02" loading="lazy">
-          <a href="wallpapers/wp-02.jpg" download="KLOE-Wallpaper-02.jpg" class="wp-download">Download 02</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-03.jpg" alt="K.L.O.E. Wallpaper 03" loading="lazy">
-          <a href="wallpapers/wp-03.jpg" download="KLOE-Wallpaper-03.jpg" class="wp-download">Download 03</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-04.jpg" alt="K.L.O.E. Wallpaper 04" loading="lazy">
-          <a href="wallpapers/wp-04.jpg" download="KLOE-Wallpaper-04.jpg" class="wp-download">Download 04</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-05.jpg" alt="K.L.O.E. Wallpaper 05" loading="lazy">
-          <a href="wallpapers/wp-05.jpg" download="KLOE-Wallpaper-05.jpg" class="wp-download">Download 05</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-06.jpg" alt="K.L.O.E. Wallpaper 06" loading="lazy">
-          <a href="wallpapers/wp-06.jpg" download="KLOE-Wallpaper-06.jpg" class="wp-download">Download 06</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-07.jpg" alt="K.L.O.E. Wallpaper 07" loading="lazy">
-          <a href="wallpapers/wp-07.jpg" download="KLOE-Wallpaper-07.jpg" class="wp-download">Download 07</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-08.jpg" alt="K.L.O.E. Wallpaper 08" loading="lazy">
-          <a href="wallpapers/wp-08.jpg" download="KLOE-Wallpaper-08.jpg" class="wp-download">Download 08</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-09.jpg" alt="K.L.O.E. Wallpaper 09" loading="lazy">
-          <a href="wallpapers/wp-09.jpg" download="KLOE-Wallpaper-09.jpg" class="wp-download">Download 09</a>
-        </div>
-        <div class="wp-item">
-          <img src="wallpapers/wp-10.jpg" alt="K.L.O.E. Wallpaper 10" loading="lazy">
-          <a href="wallpapers/wp-10.jpg" download="KLOE-Wallpaper-10.jpg" class="wp-download">Download 10</a>
-        </div>
-      </div>
-    </div>
-
+  <!-- PLATFORM STREAMING STACK -->
+  <div class="top-links">
+    <a href="https://open.spotify.com/artist/72EoJiGgcnEXqrriBPCSPo?si=nAaW0nx4RDGKqrNXBZo6aQ" target="_blank" rel="noopener noreferrer" class="hub-btn spotify">Spotify</a>
+    <a href="https://music.apple.com/us/artist/k-l-o-e/6784784971" target="_blank" rel="noopener noreferrer" class="hub-btn subdued">Apple Music</a>
+    <a href="https://amazon.de/music/player/artists/B0H6R2X3MM/k-l-o-e" target="_blank" rel="noopener noreferrer" class="hub-btn subdued">Amazon Music</a>
   </div>
 
-  <script>
-    const dossiers = {
-      bio: {
-        title: "Who Is K.L.O.E.",
-        html: "<p><strong>K.L.O.E.</strong> is a dark alternative and industrial metal project built around a fierce, unapologetic frontwoman persona. Blending crushing low-end guitars, atmospheric electronics, and soaring vocal hooks, the project explores inner tension, defiance, and emotional resilience—turning raw struggle into heavy, modern anthems.</p><p>Rather than hiding behind polished perfection, K.L.O.E. embraces contrast: cold industrial precision colliding with dark cinematic drama, intimate vulnerability erupting into full-force metalcore aggression. Every release is designed as both a sonic punch and a visual chapter, inviting listeners into a world where shadows become strength.</p>"
-      },
-      craft: {
-        title: "The Hybrid Craft",
-        html: "<p><strong>K.L.O.E.</strong> operates as a deliberate hybrid artistic project—bridging human musicianship and studio craft with next-generation vocal synthesis. Every song begins with human songwriting, lyricism, Drop-A rhythm guitar architecture, synth arrangement, and hands-on mixing and mastering engineered for physical weight and clarity.</p><p>Instead of treating AI as a shortcut, the project uses an AI-driven vocal persona as a dedicated instrument—shaped, phrased, and integrated into a real heavy-music production workflow. Two distinct worlds colliding intentionally to push modern alternative metal into uncharted territory.</p>"
-      },
-      press: {
-        title: "Press, Sync & Direct Contact",
-        html: "<p><strong>Selected Press & Reviews:</strong></p><p>• <a href='https://time-for-metal.eu/klaenge-aus-der-hoelle-teil-35-mit-cuerock-titanskull-k-l-o-e-insania-pia-und-brian-hunsaker/' target='_blank' rel='noopener noreferrer'>Time For Metal (DE)</a> — Featured in <em>Klänge Aus Der Hölle Teil 35</em> for <strong>\"FIRE!\"</strong> (Nov 2026).</p><p>• <a href='https://skylight.gr/index.php/2026/11/08/k-l-o-e-fire/' target='_blank' rel='noopener noreferrer'>Skylight Webzine (GR)</a> — Dedicated review of <strong>\"FIRE!\"</strong>: <em>\"The orchestration is rich, the arrangement develops nicely and the combination of piano, electric guitars and memorable vocal melodies gives the track a rewarding sense of progression.\"</em></p><p style='margin-top:14px;'>For interviews, magazine features, playlist curation, or press kit requests, reach out directly at <a href='mailto:k.l.o.e.tbm@gmail.com'>k.l.o.e.tbm@gmail.com</a>.</p>"
-      }
-    };
+  <!-- 6-TAB GRID: LEFT (SOCIALS) | RIGHT (PROJECT DOSSIER) -->
+  <div class="mini-grid">
+    <!-- LEFT COLUMN: SOCIAL LINKS -->
+    <div class="mini-col">
+      <div class="col-label">Follow</div>
+      <a href="https://www.tiktok.com/@k.l.o.e.tbm?_r=1&_t=ZG-9AZz8FgFUvJ" target="_blank" rel="noopener noreferrer" class="mini-tab">TikTok</a>
+      <a href="https://www.instagram.com/k.l.o.e.tbm?srtk=bmJtOTN3NWh40Gwy" target="_blank" rel="noopener noreferrer" class="mini-tab">Instagram</a>
+      <a href="https://www.facebook.com/share/1EsmfFKuAJ/" target="_blank" rel="noopener noreferrer" class="mini-tab">Facebook</a>
+    </div>
 
-    const tabs = document.querySelectorAll('.info-tab');
-    const drawer = document.getElementById('info-drawer');
-    const drawerTitle = document.getElementById('drawer-title');
-    const drawerText = document.getElementById('drawer-text');
-    const drawerClose = document.getElementById('drawer-close');
-    let activeKey = null;
+    <!-- RIGHT COLUMN: EXPANDABLE INFO TABS -->
+    <div class="mini-col">
+      <div class="col-label">Dossier</div>
+      <button type="button" class="mini-tab info-tab" data-panel="bio">Who Is K.L.O.E.</button>
+      <button type="button" class="mini-tab info-tab" data-panel="craft">The Hybrid Craft</button>
+      <button type="button" class="mini-tab info-tab" data-panel="press">Press &amp; Contact</button>
+    </div>
+  </div>
 
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const key = tab.dataset.panel;
+  <!-- EXPANDABLE INFO DRAWER (OPENS WHEN RIGHT TABS ARE TAPPED) -->
+  <div id="info-drawer" class="info-drawer" aria-live="polite">
+    <div class="drawer-header">
+      <span id="drawer-title" class="drawer-title"></span>
+      <button type="button" id="drawer-close" class="drawer-close" aria-label="Close">&times;</button>
+    </div>
+    <div id="drawer-text" class="drawer-text"></div>
+  </div>
 
-        if (activeKey === key && drawer.classList.contains('open')) {
-          drawer.classList.remove('open');
-          tab.classList.remove('active');
-          activeKey = null;
-          return;
-        }
+  <!-- CARD 04: STAY TUNED (ORANGE SPOTLIGHT) -->
+  <article class="release-card spotlight-card">
+    <div class="card-meta">Track 04 - Out Now</div>
+    <h2 class="card-title">STAY TUNED</h2>
+    <p class="card-desc">
+      The broadcast is hijacked. Heavy Drop-A guitars collide with industrial static.
+    </p>
+    <a href="https://distrokid.com/hyperfollow/kloe6/stay-tuned-2/" target="_blank" rel="noopener noreferrer" class="action-btn-orange">
+      Tune In Now // All Platforms
+    </a>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/JLcHzaamgDY"
+        title="K.L.O.E. - STAY TUNED"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </article>
 
-        tabs.forEach(t => t.classList.remove('active'));
-        tab.classList.add('active');
-        drawerTitle.textContent = dossiers[key].title;
-        drawerText.innerHTML = dossiers[key].html;
-        drawer.classList.add('open');
-        activeKey = key;
-      });
-    });
+  <!-- CARD 03: FIRE! (CYAN TAB) -->
+  <article class="release-card">
+    <div class="card-meta">Track 03 - Out Now</div>
+    <h2 class="card-title">FIRE!</h2>
+    <p class="card-desc">
+      The inferno is unleashed. High-energy industrial metalcore and burning keys.
+    </p>
+    <a href="https://distrokid.com/hyperfollow/kloe6/fire-2/" target="_blank" rel="noopener noreferrer" class="action-btn-cyan">
+      Ignite The Flame // All Platforms
+    </a>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/OP_CZi6_n_k"
+        title="K.L.O.E. - FIRE!"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </article>
 
-    drawerClose.addEventListener('click', () => {
+  <!-- CARD 02: IN THE DARK (BLACK TAB) -->
+  <article class="release-card">
+    <div class="card-meta">Track 02 - Out Now</div>
+    <h2 class="card-title">In the Dark</h2>
+    <p class="card-desc">
+      Midnight park descent. Sub-heavy industrial metal under pale moonlight.
+    </p>
+    <a href="https://distrokid.com/hyperfollow/kloe6/in-the-dark/" target="_blank" rel="noopener noreferrer" class="action-btn-black">
+      Enter The Ritual // All Platforms
+    </a>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/761b1E9vOgE"
+        title="K.L.O.E. - IN THE DARK"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </article>
+
+  <!-- CARD 01: YOUR EVIL QUEEN (BLACK TAB) -->
+  <article class="release-card">
+    <div class="card-meta">Track 01 - Reigning Title</div>
+    <h2 class="card-title">Your Evil Queen</h2>
+    <p class="card-desc">
+      The genesis of sovereign authority. Crushing low-end metalcore architecture.
+    </p>
+    <a href="https://distrokid.com/hyperfollow/kloe6/your-evil-queen/" target="_blank" rel="noopener noreferrer" class="action-btn-black">
+      All Streaming Platforms
+    </a>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/ePU1aE0yuQc"
+        title="K.L.O.E. - YOUR EVIL QUEEN"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </article>
+
+  <!-- FREE WALLPAPERS DRAWER TRIGGER BUTTON -->
+  <button type="button" id="wp-toggle" class="hub-btn subdued">
+    Free 9:16 Wallpapers // Fan Vault
+  </button>
+
+  <!-- EXPANDABLE WALLPAPER DRAWER (HIDDEN UNTIL BUTTON IS TAPPED) -->
+  <div id="wp-drawer" class="info-drawer cyan-drawer" aria-live="polite">
+    <div class="drawer-header">
+      <span class="drawer-title">Free 9:16 Wallpapers // Pack 01</span>
+      <button type="button" id="wp-close" class="drawer-close" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-text">
+      <p>OLED dark lock screens engineered for your phone. Tap download to save full resolution.</p>
+    </div>
+    <div class="wallpaper-grid">
+      <div class="wp-item">
+        <img src="wallpapers/wp-01.jpg" alt="K.L.O.E. Wallpaper 01" loading="lazy">
+        <a href="wallpapers/wp-01.jpg" download="KLOE-Wallpaper-01.jpg" class="wp-download">Download 01</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-02.jpg" alt="K.L.O.E. Wallpaper 02" loading="lazy">
+        <a href="wallpapers/wp-02.jpg" download="KLOE-Wallpaper-02.jpg" class="wp-download">Download 02</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-03.jpg" alt="K.L.O.E. Wallpaper 03" loading="lazy">
+        <a href="wallpapers/wp-03.jpg" download="KLOE-Wallpaper-03.jpg" class="wp-download">Download 03</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-04.jpg" alt="K.L.O.E. Wallpaper 04" loading="lazy">
+        <a href="wallpapers/wp-04.jpg" download="KLOE-Wallpaper-04.jpg" class="wp-download">Download 04</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-05.jpg" alt="K.L.O.E. Wallpaper 05" loading="lazy">
+        <a href="wallpapers/wp-05.jpg" download="KLOE-Wallpaper-05.jpg" class="wp-download">Download 05</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-06.jpg" alt="K.L.O.E. Wallpaper 06" loading="lazy">
+        <a href="wallpapers/wp-06.jpg" download="KLOE-Wallpaper-06.jpg" class="wp-download">Download 06</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-07.jpg" alt="K.L.O.E. Wallpaper 07" loading="lazy">
+        <a href="wallpapers/wp-07.jpg" download="KLOE-Wallpaper-07.jpg" class="wp-download">Download 07</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-08.jpg" alt="K.L.O.E. Wallpaper 08" loading="lazy">
+        <a href="wallpapers/wp-08.jpg" download="KLOE-Wallpaper-08.jpg" class="wp-download">Download 08</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-09.jpg" alt="K.L.O.E. Wallpaper 09" loading="lazy">
+        <a href="wallpapers/wp-09.jpg" download="KLOE-Wallpaper-09.jpg" class="wp-download">Download 09</a>
+      </div>
+      <div class="wp-item">
+        <img src="wallpapers/wp-10.jpg" alt="K.L.O.E. Wallpaper 10" loading="lazy">
+        <a href="wallpapers/wp-10.jpg" download="KLOE-Wallpaper-10.jpg" class="wp-download">Download 10</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const dossiers = {
+  bio: {
+    title: "Who Is K.L.O.E.",
+    html: "<p><strong>K.L.O.E.</strong> is a dark alternative and industrial metal project built around a fierce, unapologetic frontwoman persona. Blending crushing low-end guitars, atmospheric electronics, and soaring vocal hooks, the project explores inner tension, defiance, and emotional resilience-turning raw struggle into heavy, modern anthems.</p><p>Rather than hiding behind polished perfection, K.L.O.E. embraces contrast: cold industrial precision colliding with dark cinematic drama, intimate vulnerability erupting into full-force metalcore aggression. Every release is designed as both a sonic punch and a visual chapter, inviting listeners into a world where shadows become strength.</p>"
+  },
+  craft: {
+    title: "The Hybrid Craft",
+    html: "<p><strong>K.L.O.E.</strong> operates as a deliberate hybrid artistic project-bridging human musicianship and studio craft with next-generation vocal synthesis. Every song begins with human songwriting, lyricism, Drop-A rhythm guitar architecture, synth arrangement, and hands-on mixing and mastering engineered for physical weight and clarity.</p><p>Instead of treating AI as a shortcut, the project uses an AI-driven vocal persona as a dedicated instrument-shaped, phrased, and integrated into a real heavy-music production workflow. Two distinct worlds colliding intentionally to push modern alternative metal into uncharted territory.</p>"
+  },
+  press: {
+    title: "Press, Sync & Direct Contact",
+    html: "<p><strong>Selected Press &amp; Reviews:</strong></p><p><a href='https://time-for-metal.eu/klaenge-aus-der-hoelle-teil-35-mit-cuerock-titanskull-k-l-o-e-insania-pia-und-brian-hunsaker/' target='_blank' rel='noopener noreferrer'>Time For Metal (DE)</a> - Featured in <em>Klänge Aus Der Hölle Teil 35</em> for <strong>\"FIRE!\"</strong> (Nov 2026).</p><p><a href='https://skylight.gr/index.php/2026/11/08/k-l-o-e-fire/' target='_blank' rel='noopener noreferrer'>Skylight Webzine (GR)</a> - Dedicated review of <strong>\"FIRE!\"</strong>: <em>\"The orchestration is rich, the arrangement develops nicely and the combination of piano, electric guitars and memorable vocal melodies gives the track a rewarding sense of progression.\"</em></p><p style='margin-top:14px;'>For interviews, magazine features, playlist curation, or press kit requests, reach out directly at <a href='mailto:k.l.o.e.tbm@gmail.com'>k.l.o.e.tbm@gmail.com</a>.</p>"
+  }
+};
+
+const tabs = document.querySelectorAll('.info-tab');
+const drawer = document.getElementById('info-drawer');
+const drawerTitle = document.getElementById('drawer-title');
+const drawerText = document.getElementById('drawer-text');
+const drawerClose = document.getElementById('drawer-close');
+let activeKey = null;
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    const key = tab.dataset.panel;
+    if (activeKey === key && drawer.classList.contains('open')) {
       drawer.classList.remove('open');
-      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.remove('active');
       activeKey = null;
-    });
+      return;
+    }
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    drawerTitle.textContent = dossiers[key].title;
+    drawerText.innerHTML = dossiers[key].html;
+    drawer.classList.add('open');
+    activeKey = key;
+  });
+});
 
-    /* WALLPAPERS DRAWER TOGGLE */
-    const wpToggle = document.getElementById('wp-toggle');
-    const wpDrawer = document.getElementById('wp-drawer');
-    const wpClose = document.getElementById('wp-close');
+drawerClose.addEventListener('click', () => {
+  drawer.classList.remove('open');
+  tabs.forEach(t => t.classList.remove('active'));
+  activeKey = null;
+});
 
-    wpToggle.addEventListener('click', () => {
-      const isOpen = wpDrawer.classList.toggle('open');
-      wpToggle.classList.toggle('active', isOpen);
-      if (isOpen) {
-        wpDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    });
+/* WALLPAPERS DRAWER TOGGLE */
+const wpToggle = document.getElementById('wp-toggle');
+const wpDrawer = document.getElementById('wp-drawer');
+const wpClose = document.getElementById('wp-close');
 
-    wpClose.addEventListener('click', () => {
-      wpDrawer.classList.remove('open');
-      wpToggle.classList.remove('active');
-    });
-  </script>
+wpToggle.addEventListener('click', () => {
+  const isOpen = wpDrawer.classList.toggle('open');
+  wpToggle.classList.toggle('active', isOpen);
+  if (isOpen) {
+    wpDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+});
 
+wpClose.addEventListener('click', () => {
+  wpDrawer.classList.remove('open');
+  wpToggle.classList.remove('active');
+});
+</script>
 </body>
 </html>
